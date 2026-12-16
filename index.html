@@ -78,17 +78,6 @@ a{color:inherit}
     </article>
   </div>
 
-  <section class="add" id="add">
-    <h3>＋ 加入 YouTube 影片</h3>
-    <p>貼上任何 YouTube 網址（一般影片、youtu.be 短網址或 Shorts 都可以）。這裡新增的影片只會存在你這台裝置的瀏覽器裡，用來預覽排版；想讓所有人都看到，把網址傳給我，我幫你正式放進網站。</p>
-    <form id="addForm">
-      <input id="fUrl" placeholder="https://www.youtube.com/watch?v=..." required>
-      <input id="fTitle" placeholder="作品名稱">
-      <select id="fCat"><option>翻唱 PV</option><option>轉場</option></select>
-      <button type="submit">加入</button>
-    </form>
-    <div class="msg" id="msg"></div>
-  </section>
 </main>
 
 <style>
@@ -108,7 +97,6 @@ a{color:inherit}
     <div>
       <p>默默在底下練習AE有3年了，把基礎打好才敢出來接案!</p>
       <p>這裡很歡迎委託人能提出各種要求，我會盡我所能地把想要的做出來!</p>
-      <p>［合作過的品牌或頻道、得過的獎，或你最自豪的一件事。］</p>
       <ul class="services"><li>企劃</li><li>導演</li><li>PV</li><li>剪輯</li><li>MV</li></ul>
     </div>
     <div class="stats">
@@ -165,33 +153,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 32px}
     b.addEventListener('click',play); img.addEventListener('click',play);
   }
   var grid=document.getElementById('grid');
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
-  function addCard(v,i){
-    var a=document.createElement('article');
-    a.className='work'; a.setAttribute('data-cat',v.cat); a.setAttribute('data-yt',v.url);
-    a.innerHTML='<div class="player"></div><div class="info"><button class="del" data-i="'+i+'">移除</button><div class="tag">'+esc(v.cat)+'</div><h3>'+esc(v.title||'未命名作品')+'</h3><p>2026</p></div>';
-    grid.appendChild(a); mount(a);
-  }
-  var KEY='portfolio-videos', saved=[];
-  try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
   Array.prototype.forEach.call(grid.querySelectorAll('.work'),mount);
-  saved.forEach(addCard);
-  grid.addEventListener('click',function(e){
-    if(!e.target.classList.contains('del')) return;
-    saved.splice(+e.target.getAttribute('data-i'),1);
-    try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
-    location.reload();
-  });
-  document.getElementById('addForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var url=document.getElementById('fUrl').value, msg=document.getElementById('msg');
-    if(!ytId(url)){msg.textContent='這個網址看起來不是 YouTube 影片，請再確認一次。';return;}
-    var v={url:url,title:document.getElementById('fTitle').value,cat:document.getElementById('fCat').value};
-    saved.push(v);
-    try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
-    addCard(v,saved.length-1);
-    msg.textContent='已加入！'; this.reset();
-  });
   document.getElementById('filters').addEventListener('click',function(e){
     var f=e.target.getAttribute('data-f'); if(!f) return;
     Array.prototype.forEach.call(this.children,function(b){b.classList.toggle('on',b===e.target)});
